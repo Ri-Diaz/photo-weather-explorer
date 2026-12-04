@@ -1,0 +1,26 @@
+# Secretos y configuración local
+.env
+.env.*
+*.local
+
+# Dependencias locales, si se incorporan posteriormente
+node_modules/
+
+# Salidas de herramientas de desarrollo, si se incorporan posteriormente
+dist/
+coverage/
+
+# Registros y archivos temporales
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# Sistema operativo y archivos temporales de editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
