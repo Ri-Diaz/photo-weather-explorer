@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta el tiempo de una localidad y planifica tu próxima salida fotográfica con el amanecer y el atardecer de hoy y mañana.">
+  <meta name="theme-color" content="#153e35">
+  <title>Photo Weather Explorer · Planifica tu próxima salida</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="5" y="12" width="38" height="28" rx="7" stroke="currentColor" stroke-width="2"/>
+        <path d="m15 12 3-5h12l3 5M8 33l10-10 8 9 6-6 9 10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="32" cy="21" r="4" fill="currentColor"/>
+      </svg>
+      <span>Photo Weather <strong>Explorer</strong></span>
+      <span class="header-note">Paisaje · Naturaleza · Luz</span>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">ANTES DE SALIR CON TU CÁMARA</p>
+      <h1 id="intro-title">Cada salida empieza<br>con una buena mirada.</h1>
+      <p class="intro-copy">Explora el tiempo de tu próximo destino y encuentra el amanecer y el atardecer de hoy y mañana.</p>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="section-heading">
+        <span class="step" aria-hidden="true">01</span>
+        <div><h2 id="search-title">Encuentra tu destino</h2><p>Busca una localidad y elige la coincidencia correcta.</p></div>
+      </div>
+      <form id="search-form" novalidate role="search">
+        <label for="location-input">Nombre de la localidad</label>
+        <div class="search-row">
+          <input id="location-input" name="localidad" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locations" autocomplete="off" placeholder="Por ejemplo, Cabildo o Santiago" aria-describedby="search-help input-error" required minlength="3">
+          <button id="search-button" type="submit">Buscar localidad <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="search-help" class="help">Escribe al menos 3 caracteres. Usa las flechas para recorrer sugerencias y Enter para elegir. Escape cierra la lista.</p>
+        <p id="input-error" class="input-error" hidden></p>
+      </form>
+      <div id="search-results" aria-busy="false" hidden>
+        <h3>Selecciona una localidad</h3>
+        <ul id="locations" class="locations" role="listbox" aria-label="Coincidencias geográficas" aria-busy="false"></ul>
+      </div>
+    </section>
+
+    <div class="feedback">
+      <p id="status" role="status" aria-live="polite" aria-atomic="true">Busca un destino para comenzar.</p>
+      <div id="error-panel" class="error-panel" hidden>
+        <p id="error-message" role="alert" aria-atomic="true"></p>
+        <button id="retry-button" class="button-secondary" type="button">Reintentar</button>
+      </div>
+    </div>
+
+    <section id="weather" aria-labelledby="destination-title" aria-busy="false" hidden>
+      <div class="destination-heading">
+        <div><p class="eyebrow">TU DESTINO</p><h2 id="destination-title" tabindex="-1"></h2><p id="destination-detail"></p></div>
+        <p id="timezone" class="timezone"></p>
+      </div>
+      <section class="current-card" aria-labelledby="current-title">
+        <div class="current-overview">
+          <p class="eyebrow" id="current-title">CONDICIONES ACTUALES</p>
+          <div class="temperature-row"><span id="weather-icon" class="weather-icon" aria-hidden="true"></span><p id="temperature" class="temperature"></p></div>
+          <p id="condition" class="condition"></p>
+          <p id="current-time" class="current-time"></p>
+        </div>
+        <dl class="current-metrics">
+          <div><dt>Nubosidad</dt><dd id="cloud-cover"></dd></div>
+          <div><dt>Humedad relativa</dt><dd id="humidity"></dd></div>
+          <div><dt>Viento</dt><dd id="wind"></dd></div>
+        </dl>
+      </section>
+      <section class="planning" aria-labelledby="planning-title">
+        <div class="section-heading"><span class="step" aria-hidden="true">02</span><div><h2 id="planning-title">Planifica tu salida</h2><p>Los momentos del día, en la hora local de tu destino.</p></div></div>
+        <div id="daily-cards" class="daily-cards"></div>
+        <p class="help">La probabilidad de precipitación corresponde al máximo de cada día. Las condiciones actuales se muestran por separado.</p>
+        <p class="help">Datos de <a href="https://open-meteo.com/">Open-Meteo</a>. Presentación y descripciones meteorológicas adaptadas al español.</p>
+      </section>
+    </section>
+
+    <aside id="welcome" class="welcome" aria-label="Información para tu salida">
+      <svg viewBox="0 0 120 64" fill="none" aria-hidden="true"><path d="M3 57h114M14 57l30-36 23 28 15-19 25 27" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 12a12 12 0 0 1 22 9M86 2v4M104 10l-3 3M68 7l3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <h2>Elige el lugar. Prepara la mirada.</h2>
+      <p>Aquí verás el tiempo actual y la planificación de los próximos dos días.</p>
+    </aside>
+    <noscript><p class="error-panel">Activa JavaScript para buscar localidades y consultar la información meteorológica.</p></noscript>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Datos meteorológicos de <a href="https://open-meteo.com/">Open-Meteo</a> · Localidades de <a href="https://www.geonames.org/">GeoNames</a> vía Open-Meteo · <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
+    <p>Proyecto educativo. Las consultas se envían directamente desde tu navegador a Open-Meteo, que puede recibir tu dirección IP y la localidad o coordenadas consultadas. Esta aplicación no guarda datos personales ni solicita tu geolocalización.</p>
+    <p>La información meteorológica puede cambiar. Consulta las condiciones antes de salir.</p>
+  </footer>
+</body>
+</html>

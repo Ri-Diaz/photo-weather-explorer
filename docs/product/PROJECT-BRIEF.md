@@ -2,7 +2,7 @@
 
 - **Versión del documento:** 1.0
 - **Versión objetivo del producto:** 1.0.0
-- **Estado del documento:** En revisión para el cierre de la Fase 1.4
+- **Estado del documento:** Alcance aprobado; autocompletado autorizado por el propietario
 - **Idioma:** Español
 
 ## Propósito
@@ -28,6 +28,7 @@ El proyecto es además un ejercicio personal de aprendizaje. No se definen perfi
 La aplicación permitirá:
 
 - Buscar localidades por nombre y presentar hasta cinco coincidencias geográficas.
+- Ofrecer sugerencias al escribir mediante debounce de 400 ms, conservando búsqueda manual inmediata, sin solicitudes duplicadas ni selección automática. Esta ampliación está autorizada por el propietario y se especifica en RF-012.
 - Distinguir coincidencias con nombre, país y región cuando esos datos estén disponibles.
 - Seleccionar una localidad y validar sus coordenadas.
 - Consultar Open-Meteo mediante solicitudes GET y procesar respuestas JSON.
@@ -50,9 +51,9 @@ Las condiciones actuales se identificarán como actuales; no se presentarán com
 
 ## Tecnologías e integraciones previstas
 
-La aplicación será estática, con HTML5, CSS3, JavaScript nativo y ES Modules, Fetch API, async/await y JSON. Se prevé GitHub Pages como alojamiento. La herramienta para levantar un servidor HTTP estático local se decidirá durante la Fase 2.
+La aplicación es estática, con HTML5, CSS3, JavaScript nativo y ES Modules, Fetch API, async/await y JSON. Se utiliza el servidor HTTP estático de Python en local. GitHub Pages sigue previsto, sin publicación autorizada.
 
-Las integraciones previstas son las APIs de geocodificación y pronóstico de Open-Meteo. Se comprobarán en la Fase 2 la compatibilidad efectiva, disponibilidad de campos y comportamiento de los servicios. La atribución de Open-Meteo y GeoNames, según corresponda, y su texto definitivo se comprobarán antes de publicar.
+Las integraciones son geocodificación y pronóstico de Open-Meteo, ya comprobadas y encadenadas desde un origen HTTP local. La evidencia y sus límites están en TEST-STRATEGY.md. Las condiciones y atribución deben revisarse antes de publicar; el origen de despliegue todavía no está validado.
 
 ## Restricciones y principios
 
